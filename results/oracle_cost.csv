@@ -1,0 +1,5 @@
+role,split,n_scored_now,n_unique_total,seconds,oracle_hash
+fit,,1356,1356,333.6,6b8f6f156e6d056d
+val,,320,320,80.0,6b8f6f156e6d056d
+eval,,480,480,118.9,6b8f6f156e6d056d
+guided,,720,720,181.4,6b8f6f156e6d056d

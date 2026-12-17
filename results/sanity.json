@@ -1,0 +1,713 @@
+{
+  "prompts": [
+    "a photo of a bowl",
+    "a yellow fire hydrant in grass",
+    "a photo of a cell phone left of a tennis racket"
+  ],
+  "parity": [
+    {
+      "prompt": "a photo of a bowl",
+      "max_abs_diff_vs_fmrg": 0.33837890625,
+      "max_abs_diff_batch_vs_single": 0.3349609375,
+      "finite": true,
+      "pixel_std": 0.5327907800674438,
+      "sec_per_image": 1.7632922689954285,
+      "unguided_transformer_fwd": 10,
+      "unguided_vae_decode": 2,
+      "unguided_seconds": 3.5266,
+      "unguided_peak_vram_gb": 23.929
+    },
+    {
+      "prompt": "a yellow fire hydrant in grass",
+      "max_abs_diff_vs_fmrg": 0.57177734375,
+      "max_abs_diff_batch_vs_single": 0.46484375,
+      "finite": true,
+      "pixel_std": 0.4622095227241516,
+      "sec_per_image": 1.7195755285210907,
+      "unguided_transformer_fwd": 10,
+      "unguided_vae_decode": 2,
+      "unguided_seconds": 3.4392,
+      "unguided_peak_vram_gb": 23.944
+    },
+    {
+      "prompt": "a photo of a cell phone left of a tennis racket",
+      "max_abs_diff_vs_fmrg": 0.931640625,
+      "max_abs_diff_batch_vs_single": 0.931640625,
+      "finite": true,
+      "pixel_std": 0.4702744781970978,
+      "sec_per_image": 1.7285906334873289,
+      "unguided_transformer_fwd": 10,
+      "unguided_vae_decode": 2,
+      "unguided_seconds": 3.4572,
+      "unguided_peak_vram_gb": 23.944
+    }
+  ],
+  "gradient": [
+    {
+      "prompt": "a photo of a bowl",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": -1.1483170986175537,
+      "R0": [
+        0.25300174951553345,
+        0.45059919357299805,
+        24.372880935668945,
+        22.319149017333984
+      ],
+      "grad_norm": 0.6023610234260559,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.9086199090234004,
+      "peak_vram_gb": 40.05477809906006,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.5257835388183594,
+          "r_plus": -0.6884182691574097,
+          "r_minus": -1.4837473630905151,
+          "increase": true,
+          "fd_directional": 0.15744205346773013,
+          "grad_norm": 0.6023610234260559,
+          "fd_over_grad": 0.26137490200186775
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.513832092285156,
+          "r_plus": -0.4840843081474304,
+          "r_minus": -1.7783515453338623,
+          "increase": true,
+          "fd_directional": 0.08612564276724546,
+          "grad_norm": 0.6023610234260559,
+          "fd_over_grad": 0.1429801056472539
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.012645721435547,
+          "r_plus": -0.3824099898338318,
+          "r_minus": -1.7871023416519165,
+          "increase": true,
+          "fd_directional": 0.028079643542351852,
+          "grad_norm": 0.6023610234260559,
+          "fd_over_grad": 0.04661597024097431
+        }
+      ],
+      "passed": true,
+      "mixer": "single_0"
+    },
+    {
+      "prompt": "a yellow fire hydrant in grass",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": -0.48668372631073,
+      "R0": [
+        0.27623671293258667,
+        1.6941735744476318,
+        38.69081115722656,
+        23.342618942260742
+      ],
+      "grad_norm": 1.8673255443572998,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.5501103359856643,
+      "peak_vram_gb": 40.490994453430176,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.523966073989868,
+          "r_plus": 0.3067474365234375,
+          "r_minus": -0.3004148602485657,
+          "increase": true,
+          "fd_directional": 0.1202794092656335,
+          "grad_norm": 1.8673255443572998,
+          "fd_over_grad": 0.06441266207121454
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.511631011962891,
+          "r_plus": 0.48238956928253174,
+          "r_minus": -0.09177490323781967,
+          "increase": true,
+          "fd_directional": 0.03821836240398039,
+          "grad_norm": 1.8673255443572998,
+          "fd_over_grad": 0.02046689851133294
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.01873016357422,
+          "r_plus": 0.4042498469352722,
+          "r_minus": -0.19947035610675812,
+          "increase": true,
+          "fd_directional": 0.012065364610730944,
+          "grad_norm": 1.8673255443572998,
+          "fd_over_grad": 0.006461307535362629
+        }
+      ],
+      "passed": true,
+      "mixer": "single_0"
+    },
+    {
+      "prompt": "a photo of a bowl",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": -0.3286357820034027,
+      "R0": [
+        0.25300174951553345,
+        0.45059919357299805,
+        24.372880935668945,
+        22.319149017333984
+      ],
+      "grad_norm": 0.26466038823127747,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.5102424780488946,
+      "peak_vram_gb": 40.49467420578003,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.5250091552734375,
+          "r_plus": -0.2148653268814087,
+          "r_minus": -0.4807063043117523,
+          "increase": true,
+          "fd_directional": 0.05264158683843569,
+          "grad_norm": 0.26466038823127747,
+          "fd_over_grad": 0.1989024016409817
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.514871597290039,
+          "r_plus": -0.24214762449264526,
+          "r_minus": -0.5286700129508972,
+          "increase": true,
+          "fd_directional": 0.019063691558055075,
+          "grad_norm": 0.26466038823127747,
+          "fd_over_grad": 0.07203077001986402
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.010194778442383,
+          "r_plus": -0.32989072799682617,
+          "r_minus": -0.6463631987571716,
+          "increase": false,
+          "fd_directional": 0.006326869373946858,
+          "grad_norm": 0.26466038823127747,
+          "fd_over_grad": 0.023905615102544273
+        }
+      ],
+      "passed": true,
+      "mixer": "B1"
+    },
+    {
+      "prompt": "a yellow fire hydrant in grass",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": 0.38700249791145325,
+      "R0": [
+        0.27623671293258667,
+        1.6941735744476318,
+        38.69081115722656,
+        23.342618942260742
+      ],
+      "grad_norm": 0.274473637342453,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.5152787049883045,
+      "peak_vram_gb": 40.49099779129028,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.523834705352783,
+          "r_plus": 0.38354218006134033,
+          "r_minus": 0.3545738458633423,
+          "increase": false,
+          "fd_directional": 0.005738952344335252,
+          "grad_norm": 0.274473637342453,
+          "fd_over_grad": 0.02090893828602899
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.516183376312256,
+          "r_plus": 0.40647485852241516,
+          "r_minus": 0.29901400208473206,
+          "increase": true,
+          "fd_directional": 0.007148631895833798,
+          "grad_norm": 0.274473637342453,
+          "fd_over_grad": 0.026044876167522973
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.018770217895508,
+          "r_plus": 0.43518662452697754,
+          "r_minus": 0.36737456917762756,
+          "increase": true,
+          "fd_directional": 0.0013552235933012636,
+          "grad_norm": 0.274473637342453,
+          "fd_over_grad": 0.004937536465880654
+        }
+      ],
+      "passed": true,
+      "mixer": "B1"
+    },
+    {
+      "prompt": "a photo of a bowl",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": -0.3452908396720886,
+      "R0": [
+        0.25300174951553345,
+        0.45059919357299805,
+        24.372880935668945,
+        22.319149017333984
+      ],
+      "grad_norm": 0.2278965264558792,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.5203657249803655,
+      "peak_vram_gb": 40.49467754364014,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.529158592224121,
+          "r_plus": -0.17979012429714203,
+          "r_minus": -0.558631181716919,
+          "increase": true,
+          "fd_directional": 0.07489468208607418,
+          "grad_norm": 0.2278965264558792,
+          "fd_over_grad": 0.32863459242137155
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.513886451721191,
+          "r_plus": -0.14358870685100555,
+          "r_minus": -0.6066006422042847,
+          "increase": true,
+          "fd_directional": 0.0308104160429,
+          "grad_norm": 0.2278965264558792,
+          "fd_over_grad": 0.135194759314881
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.019254684448242,
+          "r_plus": -0.08413970470428467,
+          "r_minus": -0.6511770486831665,
+          "increase": true,
+          "fd_directional": 0.011332019101499204,
+          "grad_norm": 0.2278965264558792,
+          "fd_over_grad": 0.04972440465736139
+        }
+      ],
+      "passed": true,
+      "mixer": "B4"
+    },
+    {
+      "prompt": "a yellow fire hydrant in grass",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": 0.2986753582954407,
+      "R0": [
+        0.27623671293258667,
+        1.6941735744476318,
+        38.69081115722656,
+        23.342618942260742
+      ],
+      "grad_norm": 0.7885094881057739,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.519365344021935,
+      "peak_vram_gb": 40.49100112915039,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.519026041030884,
+          "r_plus": 0.4614643454551697,
+          "r_minus": 0.39299672842025757,
+          "increase": true,
+          "fd_directional": 0.013590097108899376,
+          "grad_norm": 0.7885094881057739,
+          "fd_over_grad": 0.017235172580543943
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.514716625213623,
+          "r_plus": 0.4890967607498169,
+          "r_minus": 0.43712925910949707,
+          "increase": true,
+          "fd_directional": 0.003457715322621532,
+          "grad_norm": 0.7885094881057739,
+          "fd_over_grad": 0.004385128365326277
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.01726531982422,
+          "r_plus": 0.4375317692756653,
+          "r_minus": 0.3687605857849121,
+          "increase": true,
+          "fd_directional": 0.0013744744401830646,
+          "grad_norm": 0.7885094881057739,
+          "fd_over_grad": 0.0017431298683354421
+        }
+      ],
+      "passed": true,
+      "mixer": "B4"
+    },
+    {
+      "prompt": "a photo of a bowl",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": -0.3228468596935272,
+      "R0": [
+        0.25300174951553345,
+        0.45059919357299805,
+        24.372880935668945,
+        22.319149017333984
+      ],
+      "grad_norm": 0.28710249066352844,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.5344033350120299,
+      "peak_vram_gb": 40.49469757080078,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.525587558746338,
+          "r_plus": -0.14837929606437683,
+          "r_minus": -0.5554612874984741,
+          "increase": true,
+          "fd_directional": 0.08059154196106477,
+          "grad_norm": 0.28710249066352844,
+          "fd_over_grad": 0.28070652321687634
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.513255596160889,
+          "r_plus": -0.07450617849826813,
+          "r_minus": -0.6244524717330933,
+          "increase": true,
+          "fd_directional": 0.03659840173119066,
+          "grad_norm": 0.28710249066352844,
+          "fd_over_grad": 0.1274750408699254
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.011072158813477,
+          "r_plus": 0.08200660347938538,
+          "r_minus": -0.6180388331413269,
+          "increase": true,
+          "fd_directional": 0.013994710666052517,
+          "grad_norm": 0.28710249066352844,
+          "fd_over_grad": 0.04874465085171868
+        }
+      ],
+      "passed": true,
+      "mixer": "B5"
+    },
+    {
+      "prompt": "a yellow fire hydrant in grass",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": 0.5035641193389893,
+      "R0": [
+        0.27623671293258667,
+        1.6941735744476318,
+        38.69081115722656,
+        23.342618942260742
+      ],
+      "grad_norm": 1.2373766899108887,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.5232437619706616,
+      "peak_vram_gb": 40.491021156311035,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.5200462341308594,
+          "r_plus": 0.6498287916183472,
+          "r_minus": 0.597448468208313,
+          "increase": true,
+          "fd_directional": 0.010392730637360641,
+          "grad_norm": 1.2373766899108887,
+          "fd_over_grad": 0.008399003086205776
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.5167670249938965,
+          "r_plus": 0.6426012516021729,
+          "r_minus": 0.6258759498596191,
+          "increase": true,
+          "fd_directional": 0.0011125329338358262,
+          "grad_norm": 1.2373766899108887,
+          "fd_over_grad": 0.0008991061031834588
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.018856048583984,
+          "r_plus": 0.5479534864425659,
+          "r_minus": 0.5518370866775513,
+          "increase": true,
+          "fd_directional": -7.761346536875645e-05,
+          "grad_norm": 1.2373766899108887,
+          "fd_over_grad": -6.272420193590836e-05
+        }
+      ],
+      "passed": true,
+      "mixer": "B5"
+    },
+    {
+      "prompt": "a photo of a bowl",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": -0.22644847631454468,
+      "R0": [
+        0.25300174951553345,
+        0.45059919357299805,
+        24.372880935668945,
+        22.319149017333984
+      ],
+      "grad_norm": 0.19312918186187744,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.5275819800444879,
+      "peak_vram_gb": 40.494892597198486,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.527749538421631,
+          "r_plus": -0.08240528404712677,
+          "r_minus": -0.3783729076385498,
+          "increase": true,
+          "fd_directional": 0.058543700452266756,
+          "grad_norm": 0.19312918186187744,
+          "fd_over_grad": 0.3031323380955249
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.514091968536377,
+          "r_plus": -0.06909041106700897,
+          "r_minus": -0.42266371846199036,
+          "increase": true,
+          "fd_directional": 0.023527347607368434,
+          "grad_norm": 0.19312918186187744,
+          "fd_over_grad": 0.12182181574297132
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.010709762573242,
+          "r_plus": -0.02935381606221199,
+          "r_minus": -0.41764673590660095,
+          "increase": true,
+          "fd_directional": 0.0077625330014712704,
+          "grad_norm": 0.19312918186187744,
+          "fd_over_grad": 0.040193475303089594
+        }
+      ],
+      "passed": true,
+      "mixer": "O1"
+    },
+    {
+      "prompt": "a yellow fire hydrant in grass",
+      "seed": 0,
+      "t": 0.9657113552093506,
+      "r0": 0.3688915967941284,
+      "R0": [
+        0.27623671293258667,
+        1.6941735744476318,
+        38.69081115722656,
+        23.342618942260742
+      ],
+      "grad_norm": 1.0351706743240356,
+      "grad_finite": true,
+      "image_finite": true,
+      "scores_finite": true,
+      "step_seconds": 1.5336085890303366,
+      "peak_vram_gb": 40.49121618270874,
+      "directional_checks": [
+        {
+          "eps_rel": 0.01,
+          "eps_effective": 2.522341012954712,
+          "r_plus": 0.6016035079956055,
+          "r_minus": 0.5069373250007629,
+          "increase": true,
+          "fd_directional": 0.018765540128919563,
+          "grad_norm": 1.0351706743240356,
+          "fd_over_grad": 0.01812796729502932
+        },
+        {
+          "eps_rel": 0.03,
+          "eps_effective": 7.515629291534424,
+          "r_plus": 0.6212239265441895,
+          "r_minus": 0.5629469752311707,
+          "increase": true,
+          "fd_directional": 0.0038770506801514104,
+          "grad_norm": 1.0351706743240356,
+          "fd_over_grad": 0.003745325071813029
+        },
+        {
+          "eps_rel": 0.1,
+          "eps_effective": 25.018945693969727,
+          "r_plus": 0.5913539528846741,
+          "r_minus": 0.48642686009407043,
+          "increase": true,
+          "fd_directional": 0.002096952726826815,
+          "grad_norm": 1.0351706743240356,
+          "fd_over_grad": 0.0020257072373076265
+        }
+      ],
+      "passed": true,
+      "mixer": "O1"
+    }
+  ],
+  "single_reward_sweep": [
+    {
+      "prompt": "a photo of a bowl",
+      "strength": 0.0,
+      "g": -0.9970937967300415,
+      "finite": true,
+      "R_0": 0.2583123445510864,
+      "R_1": 0.49457553029060364,
+      "R_2": 21.720991134643555,
+      "R_3": 22.404809951782227,
+      "transformer_fwd": 5,
+      "vae_decode": 1,
+      "seconds": 1.8924,
+      "peak_vram_gb": 36.647
+    },
+    {
+      "prompt": "a photo of a bowl",
+      "strength": 1.0,
+      "g": 0.19804972410202026,
+      "finite": true,
+      "R_0": 0.30028289556503296,
+      "R_1": 0.6647315621376038,
+      "R_2": 22.478984832763672,
+      "R_3": 22.369396209716797,
+      "transformer_fwd": 5,
+      "transformer_fwd_with_grad": 3,
+      "vae_decode": 4,
+      "reward_eval": 3,
+      "reward_backward_graph": 3,
+      "seconds": 5.6512,
+      "peak_vram_gb": 40.501
+    },
+    {
+      "prompt": "a photo of a bowl",
+      "strength": 3.0,
+      "g": 0.35269302129745483,
+      "finite": true,
+      "R_0": 0.30571359395980835,
+      "R_1": 0.534666121006012,
+      "R_2": 22.977441787719727,
+      "R_3": 21.877254486083984,
+      "transformer_fwd": 5,
+      "transformer_fwd_with_grad": 3,
+      "vae_decode": 4,
+      "reward_eval": 3,
+      "reward_backward_graph": 3,
+      "seconds": 5.3797,
+      "peak_vram_gb": 40.507
+    },
+    {
+      "prompt": "a yellow fire hydrant in grass",
+      "strength": 0.0,
+      "g": 0.4452155828475952,
+      "finite": true,
+      "R_0": 0.30896276235580444,
+      "R_1": 1.6320223808288574,
+      "R_2": 38.08610534667969,
+      "R_3": 23.620019912719727,
+      "transformer_fwd": 5,
+      "vae_decode": 1,
+      "seconds": 1.8958,
+      "peak_vram_gb": 36.648
+    },
+    {
+      "prompt": "a yellow fire hydrant in grass",
+      "strength": 1.0,
+      "g": 0.8479701280593872,
+      "finite": true,
+      "R_0": 0.3231065273284912,
+      "R_1": 1.7784130573272705,
+      "R_2": 38.26456832885742,
+      "R_3": 24.11493682861328,
+      "transformer_fwd": 5,
+      "transformer_fwd_with_grad": 3,
+      "vae_decode": 4,
+      "reward_eval": 3,
+      "reward_backward_graph": 3,
+      "seconds": 5.4086,
+      "peak_vram_gb": 40.501
+    },
+    {
+      "prompt": "a yellow fire hydrant in grass",
+      "strength": 3.0,
+      "g": 1.3595904111862183,
+      "finite": true,
+      "R_0": 0.3410733938217163,
+      "R_1": 1.7485944032669067,
+      "R_2": 38.130615234375,
+      "R_3": 23.82792091369629,
+      "transformer_fwd": 5,
+      "transformer_fwd_with_grad": 3,
+      "vae_decode": 4,
+      "reward_eval": 3,
+      "reward_backward_graph": 3,
+      "seconds": 5.5327,
+      "peak_vram_gb": 40.506
+    },
+    {
+      "prompt": "a photo of a cell phone left of a tennis racket",
+      "strength": 0.0,
+      "g": -0.6991654634475708,
+      "finite": true,
+      "R_0": 0.2687748670578003,
+      "R_1": 0.9929283857345581,
+      "R_2": 34.941097259521484,
+      "R_3": 22.476316452026367,
+      "transformer_fwd": 5,
+      "vae_decode": 1,
+      "seconds": 1.899,
+      "peak_vram_gb": 36.649
+    },
+    {
+      "prompt": "a photo of a cell phone left of a tennis racket",
+      "strength": 1.0,
+      "g": 0.37801486253738403,
+      "finite": true,
+      "R_0": 0.3066028356552124,
+      "R_1": 1.4894152879714966,
+      "R_2": 36.44321060180664,
+      "R_3": 22.789548873901367,
+      "transformer_fwd": 5,
+      "transformer_fwd_with_grad": 3,
+      "vae_decode": 4,
+      "reward_eval": 3,
+      "reward_backward_graph": 3,
+      "seconds": 5.4252,
+      "peak_vram_gb": 40.501
+    },
+    {
+      "prompt": "a photo of a cell phone left of a tennis racket",
+      "strength": 3.0,
+      "g": 0.05464927479624748,
+      "finite": true,
+      "R_0": 0.29524701833724976,
+      "R_1": 1.4508790969848633,
+      "R_2": 39.757057189941406,
+      "R_3": 22.782798767089844,
+      "transformer_fwd": 5,
+      "transformer_fwd_with_grad": 3,
+      "vae_decode": 4,
+      "reward_eval": 3,
+      "reward_backward_graph": 3,
+      "seconds": 5.4011,
+      "peak_vram_gb": 40.507
+    }
+  ]
+}

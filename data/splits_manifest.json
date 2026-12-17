@@ -1,0 +1,60 @@
+{
+  "files": {
+    "train": {
+      "path": "prompts_train.jsonl",
+      "sha256": "d390c02e7eb287c77004e39ca92781d5d739e85bb2ce23c02902879af573eb9e"
+    },
+    "val": {
+      "path": "prompts_val.jsonl",
+      "sha256": "46ae14c3bdcd90e40e982889250cad62421ef315cc27f2c0977a3372b1adb836"
+    },
+    "test": {
+      "path": "prompts_test.jsonl",
+      "sha256": "c14eee600fc9d7ab95b64b998654d41d8a9bfd8279294800803cf3b6029df758"
+    }
+  },
+  "counts": {
+    "train": 200,
+    "train_families": 172,
+    "train_tags": {
+      "object": 92,
+      "counting": 21,
+      "color": 26,
+      "style": 22,
+      "text": 9,
+      "spatial": 26,
+      "complex": 4
+    },
+    "val": 40,
+    "val_families": 35,
+    "val_tags": {
+      "object": 20,
+      "color": 10,
+      "spatial": 4,
+      "style": 3,
+      "complex": 1,
+      "text": 1,
+      "counting": 1
+    },
+    "test": 60,
+    "test_families": 56,
+    "test_tags": {
+      "object": 27,
+      "spatial": 8,
+      "color": 10,
+      "text": 6,
+      "complex": 1,
+      "style": 3,
+      "counting": 5
+    }
+  },
+  "extra": {
+    "sources": [
+      "/workspace/Flow-map/third_party/fmrg/data/geneval_prompts/evaluation_metadata.jsonl",
+      "/workspace/Flow-map/third_party/fmrg/data/artistic_prompts.txt",
+      "/workspace/Flow-map/data/raw/parti.jsonl",
+      "/workspace/Flow-map/data/raw/drawbench.jsonl"
+    ],
+    "seed": 20261217
+  }
+}

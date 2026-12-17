@@ -1,0 +1,207 @@
+{
+  "B1": {
+    "protocol": "deployable",
+    "reference_kind": "reference",
+    "val_prompts": [
+      "p_0984363991e1",
+      "p_1906257c5db3",
+      "p_2886aff66ada",
+      "p_839b5bbceb3c",
+      "p_b815759c9804",
+      "p_c75fd796804f",
+      "p_ca8c392d084e",
+      "p_d0b312f4fe55",
+      "p_d12fcfb0322d",
+      "p_f54efd5f1b02"
+    ],
+    "deployable": {
+      "strength": 1.0,
+      "criterion": "energy_deployable",
+      "table": [
+        {
+          "strength": 1.0,
+          "mean": 21.079973178018644,
+          "std": 5.8832698649560475,
+          "count": 10
+        },
+        {
+          "strength": 2.0,
+          "mean": 21.8955687671478,
+          "std": 4.438043696523575,
+          "count": 10
+        },
+        {
+          "strength": 4.0,
+          "mean": 27.385312945826776,
+          "std": 8.153574577566326,
+          "count": 10
+        }
+      ]
+    },
+    "strength": 1.0
+  },
+  "B3": {
+    "protocol": "deployable",
+    "reference_kind": "reference",
+    "val_prompts": [
+      "p_0984363991e1",
+      "p_1906257c5db3",
+      "p_2886aff66ada",
+      "p_839b5bbceb3c",
+      "p_b815759c9804",
+      "p_c75fd796804f",
+      "p_ca8c392d084e",
+      "p_d0b312f4fe55",
+      "p_d12fcfb0322d",
+      "p_f54efd5f1b02"
+    ],
+    "deployable": {
+      "strength": 2.0,
+      "criterion": "energy_deployable",
+      "table": [
+        {
+          "strength": 1.0,
+          "mean": 18.505268466666394,
+          "std": 4.9869658086155395,
+          "count": 10
+        },
+        {
+          "strength": 2.0,
+          "mean": 18.46601210469422,
+          "std": 4.548208628529859,
+          "count": 10
+        },
+        {
+          "strength": 4.0,
+          "mean": 23.27937520488871,
+          "std": 4.80804270671986,
+          "count": 10
+        }
+      ]
+    },
+    "strength": 2.0
+  },
+  "B4": {
+    "protocol": "deployable",
+    "reference_kind": "reference",
+    "val_prompts": [
+      "p_0984363991e1",
+      "p_1906257c5db3",
+      "p_2886aff66ada",
+      "p_839b5bbceb3c",
+      "p_b815759c9804",
+      "p_c75fd796804f",
+      "p_ca8c392d084e",
+      "p_d0b312f4fe55",
+      "p_d12fcfb0322d",
+      "p_f54efd5f1b02"
+    ],
+    "deployable": {
+      "strength": 1.0,
+      "criterion": "energy_deployable",
+      "table": [
+        {
+          "strength": 1.0,
+          "mean": 18.443772290271777,
+          "std": 5.5178395024267495,
+          "count": 10
+        },
+        {
+          "strength": 2.0,
+          "mean": 20.845567590776103,
+          "std": 4.807940318707868,
+          "count": 10
+        },
+        {
+          "strength": 4.0,
+          "mean": 25.67265007440496,
+          "std": 6.687794697589135,
+          "count": 10
+        }
+      ]
+    },
+    "strength": 1.0
+  },
+  "B5": {
+    "protocol": "deployable",
+    "reference_kind": "reference",
+    "val_prompts": [
+      "p_0984363991e1",
+      "p_1906257c5db3",
+      "p_2886aff66ada",
+      "p_839b5bbceb3c",
+      "p_b815759c9804",
+      "p_c75fd796804f",
+      "p_ca8c392d084e",
+      "p_d0b312f4fe55",
+      "p_d12fcfb0322d",
+      "p_f54efd5f1b02"
+    ],
+    "deployable": {
+      "strength": 1.0,
+      "criterion": "energy_deployable",
+      "table": [
+        {
+          "strength": 1.0,
+          "mean": 18.71829481702775,
+          "std": 5.473064063633659,
+          "count": 10
+        },
+        {
+          "strength": 2.0,
+          "mean": 20.748046659295436,
+          "std": 5.115768864303746,
+          "count": 10
+        },
+        {
+          "strength": 4.0,
+          "mean": 23.761643646295454,
+          "std": 7.592308886867441,
+          "count": 10
+        }
+      ]
+    },
+    "strength": 1.0
+  },
+  "O1": {
+    "protocol": "deployable",
+    "reference_kind": "reference",
+    "val_prompts": [
+      "p_0984363991e1",
+      "p_1906257c5db3",
+      "p_2886aff66ada",
+      "p_839b5bbceb3c",
+      "p_b815759c9804",
+      "p_c75fd796804f",
+      "p_ca8c392d084e",
+      "p_d0b312f4fe55",
+      "p_d12fcfb0322d",
+      "p_f54efd5f1b02"
+    ],
+    "deployable": {
+      "strength": 2.0,
+      "criterion": "energy_deployable",
+      "table": [
+        {
+          "strength": 1.0,
+          "mean": 19.7962836099237,
+          "std": 6.669539317104567,
+          "count": 10
+        },
+        {
+          "strength": 2.0,
+          "mean": 19.716811354531437,
+          "std": 5.991520251581763,
+          "count": 10
+        },
+        {
+          "strength": 4.0,
+          "mean": 23.758481820049195,
+          "std": 5.957937832007264,
+          "count": 10
+        }
+      ]
+    },
+    "strength": 2.0
+  }
+}

@@ -1,0 +1,9 @@
+regime,budget,n_unique_images,n_prompts,n_queries,images_per_query,reuse_factor
+value,256,256,64,256,1.0,1.0
+preference,256,256,32,32,8.0,1.0
+value,512,512,128,512,1.0,1.0
+preference,512,512,64,64,8.0,1.0
+value,1024,1024,200,1024,1.0,1.0
+preference,1024,1024,128,128,8.0,1.0
+val_value,320,320,40,320,,
+val_preference,320,320,40,40,,
