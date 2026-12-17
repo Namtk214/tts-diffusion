@@ -1,0 +1,30 @@
+# Pilot (P0/P1): 100 train + 20 val + 20 test prompts, 8 unguided seeds/prompt.
+# Use:  --config configs/default.yaml --override configs/pilot.yaml
+# Pilot results validate the pipeline and costs; they are NOT generalization evidence.
+data:
+  n_train_prompts: 100
+  n_val_prompts: 20
+  n_test_prompts: 20
+  pool_seeds_per_prompt: {train: 8, val: 8, test: 8}
+  eval_seeds_per_prompt: 2
+
+feedback:
+  budgets: [128, 256, 512]          # pilot pool has 800 train images; 8192 impossible here
+  value:
+    images_per_prompt: 4
+
+mixers:
+  training_seeds: [0]
+
+guided:
+  budget: 512
+  n_val_prompts_for_strength: 10
+
+fmrg:
+  strength_grid: [1.0, 3.0, 6.0]
+
+evaluation:
+  bootstrap_reps: 500
+  tilt:
+    n_prompts: 5
+    pool_sizes: [256, 512]

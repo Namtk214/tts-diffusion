@@ -1,0 +1,203 @@
+# =============================================================================
+# MARTINI -> FLUX T2I : default (benchmark-scale) configuration
+# Every knob that must stay FIXED across baselines lives here.  Each run dumps
+# the fully-resolved config + a manifest (commits, hashes) into its run dir.
+# =============================================================================
+
+project:
+  name: martini_flux_t2i
+  root: .                          # resolved relative to the repo root
+  data_dir: data
+  ckpt_dir: checkpoints
+  results_dir: results
+  samples_dir: samples
+  runs_dir: runs
+
+# -----------------------------------------------------------------------------
+# Generator: FLUX.1-dev + FlowMap LoRA (frozen).  Lock BEFORE collecting data.
+# -----------------------------------------------------------------------------
+generator:
+  fmrg_root: ${env:FMRG_ROOT,third_party/fmrg}   # clone of github.com/jrrhuang/fmrg
+  fmrg_commit_expected: be485ba40f1d1c163b95ad61112aca6baa13ed22
+  base_model_id: black-forest-labs/FLUX.1-dev
+  base_model_revision: null        # pin to a HF commit hash once downloaded
+  flowmap_hf_repo: gabeguofanclub/flux-1-dev-flowmap-lsd
+  flowmap_lora_subpath: 01-12-26/runs/res_512_steps_50k_rank_64_lr_1e-4/checkpoint-43000/pytorch_lora_weights.safetensors
+  flowmap_lora_dir: ${env:FMRG_LORA_PATH,third_party/fmrg/checkpoints/flux-flowmap-lora-512}
+  resolution: 512
+  dtype: bfloat16
+  flux_guidance_scale: 3.5         # FLUX embedded CFG (NOT the FMRG strength lambda)
+
+# -----------------------------------------------------------------------------
+# Sampler (shared by unguided pool, reference pool and every guided method).
+# p_FM := distribution of THIS sampler with step_size = 0.
+# Defaults follow FMRG README "Aesthetic generation with FMRG-J (NFE 5)".
+# -----------------------------------------------------------------------------
+sampler:
+  num_steps: 16
+  early_stop: 4
+  unguided_steps: 2
+  sample_mode: flow_map1           # flow_map1 | flow_map2  (flow_matching is NOT a flow map)
+  noise_mode: deterministic
+  # Warm-up particles = reward-based particle selection (a Best-of-N component).
+  # Disabled in the primary protocol so FMRG stays single-trajectory and the
+  # tilt comparison is not confounded by selection.  Ablate separately.
+  warmup_steps: 0
+  warmup_particles: 1
+  noise_seed_device: cpu           # initial noise is drawn on CPU -> device independent
+
+# -----------------------------------------------------------------------------
+# FMRG guidance (PRIMARY mode fixed before looking at test).
+# -----------------------------------------------------------------------------
+fmrg:
+  primary_mode: jac                # jac = FMRG-J (primary) ; euc = FMRG-E (ablation only)
+  grad_norm_mode: normalize        # rescale gradient to velocity norm (FMRG README)
+  num_optim_iters: 1
+  use_adam: true
+  lmbda_text_reg: 0.0
+  grad_checkpointing: true
+  strength_grid: [0.5, 1.0, 2.0, 3.0, 4.0, 6.0]  # lambda (FMRG --step_size) grid, chosen on VAL only
+  strength_selection: deployable   # deployable (oracle-free) | oracle_assisted
+
+# -----------------------------------------------------------------------------
+# Surrogate rewards  R(x,c) = [HPS, IR, CLIP, Pick]  (frozen, differentiable)
+# Raw score definitions (higher = better) are the negation of FMRG losses up
+# to their constant offsets:  HPS = cos,  IR = standardized IR score,
+# CLIP = logit_scale*cos,  Pick = logit_scale*cos.
+# -----------------------------------------------------------------------------
+surrogates:
+  names: [hps, ir, clip, pick]
+  dtype: float32
+  image_size: 224                  # FMRG create_clip_preprocess (bicubic resize + center crop)
+  cache_dir: ${env:HF_HOME,~/.cache/huggingface}
+
+# -----------------------------------------------------------------------------
+# Oracle R*(x,c): ONE fixed VLM for train / val / test.
+# The question template, answer template and score extraction are hashed into
+# every label file; changing any of them = a different oracle = new experiment.
+# -----------------------------------------------------------------------------
+oracle:
+  kind: skywork_vl_reward
+  model_id: Skywork/Skywork-VL-Reward-7B
+  revision: null
+  dtype: bfloat16
+  min_pixels: 200704               # 256*28*28
+  max_pixels: 1003520              # 1280*28*28
+  batch_size: 8
+  # NOTE: replace with the exact MARTINI template if the paper appendix gives one.
+  # The reward is read at the last token of the (fixed) assistant answer; since
+  # the answer asserts faithfulness + quality, its reward tracks how true that
+  # assertion is for the given image.
+  question_template: >-
+    This image was generated from the text prompt: "{prompt}".
+    Does the image faithfully depict the prompt with high visual quality?
+  answer_template: >-
+    Yes. The image faithfully depicts "{prompt}" and has high visual quality.
+  answer_has_image: false          # true = put the image in the assistant turn instead
+
+# -----------------------------------------------------------------------------
+# Frozen prompt embedding e(c) for prompt-conditioned mixers.
+# -----------------------------------------------------------------------------
+text_embedding:
+  kind: clip_pooled                # clip_pooled (CLIP-L pooler_output used by FLUX) | t5_masked_mean
+  l2_normalize: true
+  t5_max_length: 512
+
+# -----------------------------------------------------------------------------
+# Data protocol
+# -----------------------------------------------------------------------------
+data:
+  split_seed: 20261217
+  n_train_prompts: 1000
+  n_val_prompts: 150
+  n_test_prompts: 150
+  family_jaccard_threshold: 0.8    # near-duplicate prompts are merged into one family
+  pool_seeds_per_prompt:           # unguided pool images per prompt
+    train: 16                      # 1000 x 16 = 16000 >= max oracle budget 8192
+    val: 8
+    test: 8
+  pool_seed_offset: 0
+  eval_seed_offset: 100000         # generation seeds for guided evaluation (E3)
+  eval_seeds_per_prompt: 4
+  reference_seed_offset: 200000    # unguided reference pool seeds (E4)
+
+normalization:
+  surrogate_fit_split: train       # mean/std of each surrogate from TRAIN unguided pool
+  oracle_fit_roles: [fit]          # z(R*) from TRAIN oracle labels only (never test / guided)
+  beta: 1.0
+
+feedback:
+  budgets: [512, 2048, 8192]       # oracle-labelled UNIQUE images used for fitting
+  value:
+    images_per_prompt: 4
+  preference:
+    ranking_size: 8
+    gumbel_sigma: 0.5
+    rankings_per_group: 1          # >1 re-uses the same 8 images with fresh Gumbel draws
+    pool_per_prompt: 8             # images per prompt that may be drawn into rankings
+    calibration: gumbel_sigma      # PL utilities -> oracle z units: gumbel_sigma | val_affine | none
+  val:
+    images_per_prompt: 8           # oracle labels on VAL prompts (selection / early stopping)
+  eval:
+    images_per_prompt: 8           # oracle labels on TEST prompts (evaluation only)
+
+# -----------------------------------------------------------------------------
+# Mixers (g).  All trained on cached scores; FLUX is never back-propagated here.
+# -----------------------------------------------------------------------------
+mixers:
+  training_seeds: [0, 1, 2]
+  adam_lr: 3.0e-3
+  weight_decay: 1.0e-3
+  max_epochs: 3000
+  patience: 200
+  ridge_alphas: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]
+  calibrated_single:
+    hidden: [32, 32]
+  mlp:
+    hidden: [64, 64]
+    activation: tanh
+  prompt_gate:
+    d_proj: 64
+    rank: 8                        # {8, 16}
+    prompt_bias: false             # prompt-dependent offset helps MSE but not guidance; off by default
+  prompt_residual:
+    hidden: [128, 64]
+    activation: silu
+    alpha_init: 1.0e-2
+    residual_l2: 1.0e-2            # penalty on mean((alpha*f)^2)
+    init_from_gate: true
+
+controls:                           # E1 prompt-conditioning controls (O1/O2 only)
+  train_shuffle: true               # prompt-level shuffled embeddings during training
+  train_drop: true                  # mean embedding (no prompt information)
+  test_shuffle: true                # correct training, shuffled embeddings at test time
+
+guided:                             # which fitted g is used for E3/E4 guidance
+  regime: value                     # value | preference
+  budget: 8192
+  mixer_seed: 0
+  methods: [B0, B1, B2, B3, B4, B5, O1, O2]
+  n_val_prompts_for_strength: 30    # subset of val prompts used for lambda selection
+
+methods:                            # ID -> mixer family used for guidance
+  B0: {family: none}
+  B1: {family: single}
+  B2: {family: calibrated_single}
+  B3: {family: uniform}
+  B4: {family: linear}
+  B5: {family: mlp}
+  O1: {family: prompt_gate}
+  O2: {family: prompt_residual}
+
+# -----------------------------------------------------------------------------
+# Evaluation
+# -----------------------------------------------------------------------------
+evaluation:
+  bootstrap_reps: 2000
+  bootstrap_seed: 0
+  dino_model_id: facebook/dinov2-base
+  sliced_w1_projections: 256
+  tilt:
+    n_prompts: 15
+    pool_sizes: [512, 1024]
+    ess_cutoffs: [0.0, 0.01, 0.05]  # ESS/N cutoffs; report all, never pick post hoc

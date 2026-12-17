@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "martini-flux"
+version = "0.1.0"
+description = "MARTINI reward-oracle mixing reproduced on FLUX Flow Map + FMRG, with prompt-conditioned mixers"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pandas",
+  "pyarrow",
+  "scipy",
+  "pyyaml",
+  "torch",
+]
+
+[project.optional-dependencies]
+server = ["transformers", "diffusers", "trl", "qwen-vl-utils", "safetensors", "accelerate", "datasets", "pillow", "torchvision"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["martini_flux*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
